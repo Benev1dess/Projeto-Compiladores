@@ -1,30 +1,40 @@
-# Analisador Sintático — Linguagem TONTO
 
-Este projeto implementa um analisador sintático para a linguagem TONTO, desenvolvido em Python 3 com a biblioteca PLY.
+# Analisador da Linguagem TONTO
 
-O programa lê arquivos com extensão `.tonto`, utiliza o analisador léxico para identificar os tokens e verifica se as declarações seguem as regras gramaticais definidas.
+Projeto desenvolvido em Python 3 utilizando a biblioteca PLY. O programa faz a análise léxica, sintática e semântica de arquivos escritos na linguagem TONTO.
 
 ## Funcionalidades
 
-O analisador sintático reconhece:
+O programa possui três etapas:
 
-- Declarações de pacotes (`package`) e importações (`import`).
-- Declarações de classes e seus estereótipos, como `kind`, `role`, `phase` e `subkind`.
-- Especializações entre classes (`specializes`).
-- Atributos, tipos de dados e metadados.
-- Enumerações (`enum`) e tipos personalizados (`datatype`).
-- Conjuntos de generalização (`genset`).
-- Relações internas e externas e suas cardinalidades.
-- Erros sintáticos, informando a linha, a coluna e o token inesperado.
+**Análise léxica**
+- Identifica palavras reservadas, nomes, números e símbolos.
+- Separa o código em tokens.
+- Mostra erros quando encontra caracteres inválidos.
+
+**Análise sintática**
+- Verifica se o código segue as regras da linguagem TONTO.
+- Reconhece pacotes, importações, classes e especializações.
+- Reconhece atributos, enums, datatypes, relações e gensets.
+- Informa a linha e a coluna quando encontra um erro sintático.
+
+**Análise semântica**
+- Verifica as declarações e as referências entre classes.
+- Identifica problemas nas especializações e nos gensets.
+- Procura padrões OntoUML, como Role, Subkind, Phase, RoleMixin, Relator e Mode.
+- Mostra erros, avisos e sugestões de correção.
+- Identifica padrões que estão incompletos.
 
 ## Requisitos
 
+Para executar o programa, é necessário ter:
+
 - Python 3 instalado.
-- Biblioteca PLY.
+- Biblioteca PLY instalada.
 
 ## Instalação
 
-Abra o terminal na pasta do projeto e instale a dependência:
+Abra o terminal na pasta do projeto e instale o PLY:
 
 ```bash
 python3 -m pip install ply
@@ -32,58 +42,57 @@ python3 -m pip install ply
 
 ## Como executar
 
-Na pasta do projeto, execute:
+Os comandos devem ser executados no terminal, dentro da pasta do projeto.
+
+### Análise léxica
 
 ```bash
-python3 parser.py arquivo.tonto
+python3 lexer.py Pessoa.tonto
 ```
 
-Substitua `arquivo.tonto` pelo nome do arquivo que deseja analisar.
-
-Por exemplo:
+### Análise sintática
 
 ```bash
 python3 parser.py Pessoa.tonto
 ```
 
-Também é possível executar a análise em outros arquivos:
+O programa mostra as declarações reconhecidas no arquivo. Caso encontre um erro sintático, informa onde ele ocorreu.
+
+### Análise semântica
 
 ```bash
-python3 parser.py UBS.tonto
-python3 parser.py Vacinacao.tonto
-python3 parser.py ConsultaMedica.tonto
+python3 semantic.py Role_Pattern.tonto
 ```
 
-Os arquivos `parser.py`, `lexer.py` e o arquivo `.tonto` informado devem estar em locais acessíveis pelo comando executado.
+Também é possível analisar vários arquivos de uma vez:
 
-## Exemplo de código TONTO
-
-```text
-import Hospital
-
-package Clinica
-
-kind Pessoa
-
-role Paciente specializes Pessoa
+```bash
+python3 semantic.py Role_Pattern.tonto Subkind_Pattern.tonto Phase_Pattern.tonto
 ```
 
-Nesse exemplo, o programa identifica uma importação, o pacote `Clinica` e duas declarações de classes, sendo uma delas uma especialização de `Pessoa`.
+Para testar outro arquivo, basta substituir o nome no comando.
 
-## Resultado da análise
+## Resultado da análise semântica
 
-Após a execução, o programa apresenta no terminal o nome do pacote, as importações, a quantidade de declarações e as informações reconhecidas.
+Após a execução, o programa mostra um relatório dividido em:
 
-Caso encontre um erro sintático, apresenta uma mensagem com sua localização e interrompe a análise.
+1. **Padrões encontrados:** padrões que foram identificados no código.
+2. **Erros e coerção:** problemas encontrados e possíveis correções.
+3. **Padrões incompletos:** estruturas que precisam de outros elementos para completar o padrão.
 
-## Estrutura principal
+No final, também é mostrado um resumo com a quantidade de padrões, erros, avisos e padrões incompletos.
 
-- `lexer.py`: realiza a análise léxica, identificando e fornecendo os tokens.
-- `parser.py`: realiza a análise sintática, verificando as regras gramaticais e apresentando os resultados.
-- Arquivos `.tonto`: contêm os códigos utilizados como entrada para a análise.
+## Arquivos principais
+
+- `lexer.py`: responsável pela análise léxica.
+- `parser.py`: responsável pela análise sintática.
+- `semantic.py`: responsável pela análise semântica.
+- Arquivos `.tonto`: códigos utilizados para testar o programa.
 
 ## Funcionamento
 
-O programa lê o conteúdo do arquivo informado e cria uma instância do analisador léxico. Durante a execução, o parser recebe os tokens do lexer e verifica se eles correspondem às produções gramaticais.
+Primeiro, o lexer lê o código e identifica os tokens. Depois, o parser utiliza esses tokens para verificar se o arquivo segue a gramática da linguagem TONTO.
 
-Quando a análise é concluída, as informações reconhecidas são organizadas e apresentadas no terminal. O analisador verifica a estrutura sintática do código, não a validade semântica das declarações.
+Se a análise sintática for concluída, o analisador semântico utiliza as informações reconhecidas para verificar o modelo e identificar possíveis problemas.
+
+Os resultados são mostrados no terminal.

@@ -613,3 +613,23 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv))
 
 
+# Subkind Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/Subkind_Pattern.tonto
+
+# Role Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/Role_Pattern.tonto
+
+# Phase Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/Phase_Pattern.tonto
+
+# RoleMixin Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/RoleMixin_Pattern.tonto
+
+# Relator Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/Relator_Pattern.tonto
+
+# Mode Pattern
+# python3 semantic.py OntologyDesignPatternsTonto/Mode_Pattern.tonto
+
+# Pessoa - Phase Pattern incompleto
+# python3 semantic.py hospital_model/Pessoa.tonto
